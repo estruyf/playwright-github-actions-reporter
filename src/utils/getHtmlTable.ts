@@ -111,7 +111,7 @@ export const getHtmlTable = async (
 
       if (hasBlobService) {
         const mediaFiles =
-          (await processAttachments(blobService, result.attachments)) || [];
+          (await processAttachments(blobService, result?.attachments)) || [];
 
         const mediaLinks = mediaFiles
           .map(

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+- Fixed the missing job summary when attachments are uploaded and a test never
+  ran, for example after `maxFailures` stopped the run
+
 ## [1.14.1]
 
 - [#19](https://github.com/estruyf/playwright-github-actions-reporter/issues/19):

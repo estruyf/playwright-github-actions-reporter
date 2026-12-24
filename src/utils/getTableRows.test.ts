@@ -505,4 +505,31 @@ describe("getTableRows", () => {
 
     expect(result).toEqual(expected);
   });
+
+  it("should list a test that never ran when attachments are uploaded", async () => {
+    // For example after `maxFailures` stopped the run
+    const tests: any = [
+      { title: "never runs", results: [], outcome: () => "skipped" },
+    ];
+
+    const result = await getTableRows(
+      tests,
+      false,
+      false,
+      true,
+      defaultDisplayLevel,
+      false,
+      { custom: async () => undefined },
+    );
+
+    expect(result).toHaveLength(2);
+    expect(result[1].map((cell: any) => cell.data)).toEqual([
+      "never runs",
+      "⏭️&nbsp;Skipped",
+      "",
+      "",
+      "",
+      "",
+    ]);
+  });
 });

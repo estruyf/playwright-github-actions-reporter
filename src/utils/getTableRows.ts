@@ -132,7 +132,7 @@ export const getTableRows = async (
 
       if (hasBlobService) {
         const mediaFiles =
-          (await processAttachments(blobService, result.attachments)) || [];
+          (await processAttachments(blobService, result?.attachments)) || [];
 
         tableRow.push({
           data: (mediaFiles || [])
