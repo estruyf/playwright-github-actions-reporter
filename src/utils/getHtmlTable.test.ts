@@ -473,4 +473,24 @@ describe("getHtmlTable", () => {
 
     expect(result?.trim()).toEqual(expected.trim());
   });
+
+  it("should list a test that never ran when attachments are uploaded", async () => {
+    // For example after `maxFailures` stopped the run
+    const tests: any = [
+      { title: "never runs", results: [], outcome: () => "skipped" },
+    ];
+
+    const result = await getHtmlTable(
+      tests,
+      false,
+      false,
+      true,
+      defaultDisplayLevel,
+      false,
+      { custom: async () => undefined },
+    );
+
+    expect(result).toContain("<td>never runs</td>");
+    expect(result).toContain("Skipped</td>");
+  });
 });
