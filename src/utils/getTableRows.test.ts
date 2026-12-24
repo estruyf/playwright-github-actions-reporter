@@ -72,7 +72,7 @@ describe("getTableRows", () => {
     const expected = [
       clonedTableHeaders,
       [
-        { data: "Parent Title > Test 1", header: false },
+        { data: "Parent Title &gt; Test 1", header: false },
         { data: "✅&nbsp;Pass", header: false },
         { data: "1s", header: false },
         { data: "", header: false },
@@ -504,5 +504,27 @@ describe("getTableRows", () => {
     ];
 
     expect(result).toEqual(expected);
+  });
+
+  it("should escape HTML in the test title", async () => {
+    const tests: any = [
+      {
+        title: "renders <Button>",
+        results: [{ status: "passed", duration: 1000, retry: 0 }],
+      },
+    ];
+
+    const result = await getTableRows(
+      tests,
+      false,
+      false,
+      false,
+      defaultDisplayLevel,
+    );
+
+    expect(result[1][0]).toEqual({
+      data: "renders &lt;Button&gt;",
+      header: false,
+    });
   });
 });

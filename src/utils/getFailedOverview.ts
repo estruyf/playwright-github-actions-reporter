@@ -58,7 +58,7 @@ export const getFailedOverview = (
               projectName ? `&nbsp;(${projectName})` : ""
             }`,
           },
-          { data: getTestTitle(test) },
+          { data: escapeHtml(getTestTitle(test)) },
           { data: error ? `<code>${escapeHtml(error)}</code>` : "" },
         ]);
       }

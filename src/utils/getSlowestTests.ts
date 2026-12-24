@@ -4,6 +4,7 @@ import { getTestStatus } from "./getTestStatus.js";
 import { getTableHeaders, type SummaryTableRow } from "./summaryTable.js";
 import { getTestDuration } from "./getTestDuration.js";
 import { getTestTitlePath } from "./getTestTitlePath.js";
+import { escapeHtml } from "./getErrorDetails.js";
 
 interface SlowTest {
   test: TestCase;
@@ -66,7 +67,7 @@ export const getSlowestTests = (
           projectName ? `&nbsp;(${projectName})` : ""
         }`,
       },
-      { data: getTestTitlePath(test) },
+      { data: escapeHtml(getTestTitlePath(test)) },
       { data: getTestDuration(slowestResult) },
       { data: `${retries}` },
     ]);

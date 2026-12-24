@@ -75,6 +75,18 @@ describe("getErrorDetails", () => {
       );
     });
 
+    it("should escape HTML in the message and the cause", () => {
+      const result = {
+        error: {
+          message: "\u001b[31mresolved to <button>Save</button>\u001b[39m",
+          cause: { message: "got <a> & <b>" },
+        },
+      } as any;
+      expect(getErrorDetails(result)).toBe(
+        `<span style="color:#A00">resolved to &lt;button&gt;Save&lt;/button&gt;<span style="color:#FFF"></span></span><br><br><b>Cause:</b> got &lt;a&gt; &amp; &lt;b&gt;`,
+      );
+    });
+
     it("should render every error", () => {
       const result = {
         errors: [{ message: "First soft" }, { message: "Second soft" }],
