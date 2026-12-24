@@ -53,9 +53,9 @@ const getFullError = (
 
   if (showSnippet && error.snippet) {
     parts.push(
-      `${SNIPPET_START}<details><summary>Code snippet</summary><pre>${new Convert(
-        { escapeXML: true },
-      ).toHtml(error.snippet.trimEnd())}</pre></details>${SNIPPET_END}`,
+      `${SNIPPET_START}<details><summary>Code snippet</summary><pre>${convert.toHtml(
+        error.snippet.trimEnd(),
+      )}</pre></details>${SNIPPET_END}`,
     );
   }
 
@@ -100,7 +100,7 @@ export const getErrorDetails = (
       .join("<br>");
   }
 
-  const convert = new Convert();
+  const convert = new Convert({ escapeXML: true });
   const details = errors
     .map((error) => getFullError(error, convert, !!options.showErrorSnippet))
     .join("<hr>");

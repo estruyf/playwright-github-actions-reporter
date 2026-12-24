@@ -113,7 +113,7 @@ describe("getFailedOverview", () => {
         headers,
         [
           { data: "<code>navigation.spec.ts</code>&nbsp;(chromium)" },
-          { data: "Navigation > opens the menu" },
+          { data: "Navigation &gt; opens the menu" },
           {
             data: "<code>Error: expect(locator).toBeVisible() failed</code>",
           },
@@ -190,5 +190,22 @@ describe("getFailedOverview", () => {
     const overview = getFailedOverview(suite, defaultDisplayLevel, 2);
     expect(overview?.rows.length).toBe(3);
     expect(overview?.remaining).toBe(3);
+  });
+
+  it("should escape HTML in the test title", () => {
+    const suite = createSuite([
+      {
+        tests: [
+          createTest("renders <Button>", "/tests/a.spec.ts", [
+            { status: "failed" },
+          ]),
+        ],
+      },
+    ]);
+
+    const overview = getFailedOverview(suite, defaultDisplayLevel);
+    expect(overview?.rows[1][1]).toEqual({
+      data: expect.stringContaining("renders &lt;Button&gt;"),
+    });
   });
 });

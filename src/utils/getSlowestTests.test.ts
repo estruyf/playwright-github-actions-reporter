@@ -137,7 +137,24 @@ describe("getSlowestTests", () => {
 
     const rows = getSlowestTests(suite, 1);
     expect(rows?.[1][1]).toEqual({
-      data: "Pages > Homepage > loads all web parts",
+      data: "Pages &gt; Homepage &gt; loads all web parts",
+    });
+  });
+
+  it("should escape HTML in the test title", () => {
+    const suite = createSuite([
+      {
+        tests: [
+          createTest("renders <Button>", [
+            { status: "passed", duration: 1000, retry: 0 },
+          ]),
+        ],
+      },
+    ]);
+
+    const rows = getSlowestTests(suite, 1);
+    expect(rows?.[1][1]).toEqual({
+      data: expect.stringContaining("renders &lt;Button&gt;"),
     });
   });
 });

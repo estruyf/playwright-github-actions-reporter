@@ -76,7 +76,7 @@ describe("getHtmlTable", () => {
 </thead>
 <tbody>
 <tr>
-<td>Parent Title > Test 1</td>
+<td>Parent Title &gt; Test 1</td>
 <td>✅&nbsp;Pass</td>
 <td>1s</td>
 <td></td>
@@ -472,5 +472,24 @@ describe("getHtmlTable", () => {
 </table>`;
 
     expect(result?.trim()).toEqual(expected.trim());
+  });
+
+  it("should escape HTML in the test title", async () => {
+    const tests: any = [
+      {
+        title: "renders <Button>",
+        results: [{ status: "passed", duration: 1000, retry: 0 }],
+      },
+    ];
+
+    const result = await getHtmlTable(
+      tests,
+      false,
+      false,
+      false,
+      defaultDisplayLevel,
+    );
+
+    expect(result).toContain("<td>renders &lt;Button&gt;</td>");
   });
 });

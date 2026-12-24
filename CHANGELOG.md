@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+- Test titles and error messages with HTML, like `<button>`, are now shown as
+  text in the summary
+
 ## [1.14.1]
 
 - [#19](https://github.com/estruyf/playwright-github-actions-reporter/issues/19):

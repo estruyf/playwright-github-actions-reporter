@@ -10,7 +10,11 @@ import {
   isBlobServiceConfigured,
   processAttachments,
 } from "./processAttachments.js";
-import { getErrorDetails, type ErrorOptions } from "./getErrorDetails.js";
+import {
+  escapeHtml,
+  getErrorDetails,
+  type ErrorOptions,
+} from "./getErrorDetails.js";
 import { getTableHeaders, type SummaryTableRow } from "./summaryTable.js";
 
 export const getTableRows = async (
@@ -85,7 +89,7 @@ export const getTableRows = async (
 
     const tableRow = [
       {
-        data: getTestTitle(test),
+        data: escapeHtml(getTestTitle(test)),
         header: false,
       },
       {

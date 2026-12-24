@@ -10,7 +10,11 @@ import {
   isBlobServiceConfigured,
   processAttachments,
 } from "./processAttachments.js";
-import { getErrorDetails, type ErrorOptions } from "./getErrorDetails.js";
+import {
+  escapeHtml,
+  getErrorDetails,
+  type ErrorOptions,
+} from "./getErrorDetails.js";
 import { getTableHeaders } from "./summaryTable.js";
 
 export const getHtmlTable = async (
@@ -85,7 +89,7 @@ export const getHtmlTable = async (
     }
 
     testRows.push(`<tr>`);
-    testRows.push(`<td>${getTestTitle(test)}</td>`);
+    testRows.push(`<td>${escapeHtml(getTestTitle(test))}</td>`);
     testRows.push(
       `<td>${getTestStatusIcon(test, result, failOnFlakyTests)}&nbsp;${getTestStatus(
         test,
